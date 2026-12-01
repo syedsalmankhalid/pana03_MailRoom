@@ -1,0 +1,14 @@
+subscribers.csv
+24 made-up subscribers, three groups. Step 1.
+
+issue-01.md
+One newsletter issue that follows every rule. Step 5.
+
+email-rules.md
+The five rules an issue must follow. Step 5.
+
+new-signups.csv
+Eight new sign-ups, some of them wrong. Step 11.
+
+
+

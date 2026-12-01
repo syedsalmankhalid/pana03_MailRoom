@@ -42,6 +42,20 @@ Rules that follow from this:
 - **Ask before acting.** Don't edit files or run commands the learner didn't
   ask for. Explain what you plan to do first.
 
+## Behaviors first (how every feature starts)
+
+1. **The learner gives the expected answers** (the behavior), e.g. "24 in
+   total, 8 in each group".
+2. **The agent writes them as checks**: `assert` lines in `checks.py` that
+   call the learner's functions.
+3. **The agent runs the checks and shows them failing** before any real code
+   exists (stub functions are fine, so they fail on the assert itself).
+4. **Only then does the agent write the code**, and reruns the checks until
+   they pass.
+
+Never change an expected answer to make a check pass. If an expected answer
+looks wrong, say so and ask the learner.
+
 ## Concept boundary (very important)
 
 The learner has finished **lessons 13.1 to 13.7**. Only use concepts from those
@@ -76,8 +90,13 @@ it's a bit longer.
 
 ## Concepts taught in this project (beyond 13.7)
 
-_None yet._ Add a line here each time a new concept is taught:
+Add a line here each time a new concept is taught:
 `- <concept> — <date> — <one-line summary>`
+
+- `with open(path, encoding="utf-8") as file:` + `file.read()` + `.splitlines()` — 2026-12-01 — read a whole text file into one `str`, then a `list[str]` of lines; a CSV's first line is the header.
+- `.split(",")` — 2026-12-01 — cut one line into a `list[str]` of fields at each comma; spaces stay inside a field.
+- `import sys` + `sys.argv` — 2026-12-01 — `list[str]` of the file name then each word typed after it; check `len(sys.argv) > 1` before `[1]`.
+- `from module import name` — 2026-12-01 — use a function from another file; importing runs that file's top-level code.
 
 ## Learner progress
 
@@ -96,6 +115,9 @@ Update this section when the learner tells you they've finished more lessons.
   Tests are plain `assert` statements.
 
 ```powershell
+uv run mailroom.py subscribers  # count subscribers: total + one line per group
+uv run checks.py              # run the plain-assert checks
+uv run pyright checks.py mailroom.py  # type-check the root files
 uv run pana-mailroom          # run the app entry point (main())
 uv run python path/to/file.py # run any single file
 uv run pyright                # strict type check — must show 0 errors
@@ -111,6 +133,10 @@ pana03_MailRoom/
 ├── pyproject.toml            # project config + pyright strict
 ├── .python-version           # 3.14
 ├── uv.lock
+├── mailroom.py               # the Mailroom command (uv run mailroom.py subscribers)
+├── checks.py                 # learner's expected answers as assert lines
+├── data/SUBSCRIBERS.csv      # 24 subscribers, 3 groups (header + 24 lines)
+├── notes/predictions.md      # learner's PRIMM predictions
 ├── src/pana_mailroom/
 │   └── __init__.py           # main() entry point
 └── tests/                    # plain-assert checks (one file per feature)
