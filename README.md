@@ -11,6 +11,6 @@ learner progress.
 
 ```powershell
 uv sync
-uv run pana03-mailroom
+uv run pana-mailroom
 uv run pyright
 ```
