@@ -58,8 +58,8 @@ looks wrong, say so and ask the learner.
 
 ## Concept boundary (very important)
 
-The learner has finished **lessons 13.1 to 13.7**. Only use concepts from those
-lessons in code you write:
+The learner has finished **lessons 13.1 to 13.9**. Only use concepts from those
+lessons (plus the ones in "Concepts taught in this project") in code you write:
 
 | Lesson | Concepts allowed |
 | --- | --- |
@@ -70,9 +70,11 @@ lessons in code you write:
 | 13.5 Two conditions, empty values, while | `and`, `or`, `not`; `x or "default"`; what counts as empty (`""`, `None`, `0`); comparing ISO date strings; `while` loops and updating the loop variable (`+=`) |
 | 13.6 Functions | `def`; typed parameters; return type `-> int`; arguments vs parameters; `return`; pure functions; plain `assert` and `AssertionError` |
 | 13.7 Lists and dictionaries | `list[...]`, `len`; `dict[str, str]`; records as dicts with named keys (`msg["status"]`); `KeyError`; `.get()` with default; `IndexError`; `sorted`, `key=`, `lambda`, `reverse=True`; text vs number sorting |
+| 13.8 Text from a file | a file is read as one long `str`; `"\n"` ends a line; `text.split("\n")` cuts lines, `line.split(",")` cuts values (every piece is still `str`); reading a file in one line: `Path("data/x.csv").read_text(encoding="utf-8")` (recognize it); Windows adds an invisible `\r` before `\n`, so `"open\r" != "open"`; `.strip()` cleans blank space and `\r` from both ends; rule: clean each line as you read it, and test a Windows line on purpose |
+| 13.9 Dates | ISO dates (`2026-11-06`, year first, same length) compare correctly as text with `<`, `<=`; other formats (`3/10/2027`) compare wrong with no error; a date (calendar day) vs a moment (time of day, depends on time zone; UTC is the same everywhere); Python `date` is a calendar day and can't slip, `datetime` holds a time and can; `from datetime import date, timedelta`, `date.fromisoformat("2027-01-25")`, `start + timedelta(days=15)`; test the three page turns: month end, year end, leap day |
 
-**Not yet covered — do not use without teaching first:** reading files,
-`open`/`with`, dates/`datetime`, reading tracebacks in depth (13.10), pytest /
+**Not yet covered — do not use without teaching first:** `datetime` time-of-day
+math and time zones in code, reading tracebacks in depth (13.10), pytest /
 TDG (13.11), classes, `try`/`except`, `import` of anything beyond what a lesson
 used, f-strings, `elif`, tuples, sets, comprehensions other than the list
 filter form, generators, decorators, `async`, Pydantic, third-party libraries.
@@ -85,10 +87,10 @@ filter form, generators, decorators, `async`, Pydantic, third-party libraries.
 3. Only after the learner has done that cycle, use the concept in project code.
 4. Add it to the "Concepts taught in this project" list below.
 
-Prefer a solution that stays within lessons 13.1–13.7 when one exists, even if
+Prefer a solution that stays within lessons 13.1–13.9 when one exists, even if
 it's a bit longer.
 
-## Concepts taught in this project (beyond 13.7)
+## Concepts taught in this project (beyond the book lessons finished so far)
 
 Add a line here each time a new concept is taught:
 `- <concept> — <date> — <one-line summary>`
@@ -100,9 +102,9 @@ Add a line here each time a new concept is taught:
 
 ## Learner progress
 
-- Completed through: **13.7 Lists and dictionaries**
-- Next in book: 13.8 Text from a file, 13.9 Dates, 13.10 Reading an error,
-  13.11 Tests first (TDG), 13.12 Judgment, 13.13 Today's tools, Lab 13.
+- Completed through: **13.9 Dates** (updated 2026-12-01)
+- Next in book: 13.10 When it breaks: reading an error, 13.11 Tests first
+  (TDG), 13.12 Judgment, 13.13 Today's tools, Lab 13.
 
 Update this section when the learner tells you they've finished more lessons.
 

@@ -1,5 +1,6 @@
 # Task
 You build Mailroom, a small COMMAND-LINE Python tool for a newsletter, from an empty folder. It counts subscribers, checks an issue before it goes out, and sends it to a practice mail server. Each step brings in one new idea, when the project needs it. At the end, Mailroom moves into the Email Studio you already built and checks its emails with code.
+Each issue welcomes the people who joined in the last 30 days, and the newsletter goes out on the first Monday of each month.
 
 ## - Mailroom is a command-line tool for one newsletter: Kettlebird Tea's Steep Club. 
 ### It reads the subscribers, checks an issue, and sends it to a practice mail server.
