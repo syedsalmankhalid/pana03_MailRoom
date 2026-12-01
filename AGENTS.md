@@ -1,10 +1,10 @@
-# AGENTS.md — pana_MailRoom
+# AGENTS.md — pana03_MailRoom
 
 Read this whole file before doing anything in this repository.
 
 ## What this project is
 
-`pana_MailRoom` is a **learning project**. The learner is working through
+`pana03_MailRoom` is a **learning project**. The learner is working through
 *The AI Agent Factory*, Chapter 13: **Programming Fundamentals in the AI Era**
 (Python track):
 https://agentfactory.panaversity.org/building-ai-workers/programming-fundamentals/overview/
@@ -105,7 +105,7 @@ uv sync                       # install/refresh dependencies
 ## Layout
 
 ```
-pana_MailRoom/
+pana03_MailRoom/
 ├── AGENTS.md                 # this file
 ├── README.md
 ├── pyproject.toml            # project config + pyright strict
@@ -134,5 +134,5 @@ pana_MailRoom/
 
 ## Repository
 
-- GitHub: https://github.com/syedsalmankhalid/pana_MailRoom
+- GitHub: https://github.com/syedsalmankhalid/pana03_MailRoom
 - Default branch: `main`
