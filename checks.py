@@ -23,5 +23,6 @@ assert count_joined_since(PATH, RUN_DATE, 30) == 7
 assert joined_recently("2026-10-21", RUN_DATE, 30)
 assert next_send(date.fromisoformat("2026-11-20")) == date.fromisoformat("2026-12-07")
 assert next_send(date.fromisoformat("2026-12-07")) == date.fromisoformat("2027-01-04")
+assert next_send(date.fromisoformat("2028-02-29")) == date.fromisoformat("2028-03-06")  # leap day
 
 print("all checks passed")
