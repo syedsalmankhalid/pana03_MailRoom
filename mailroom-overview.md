@@ -6,6 +6,9 @@ Each issue welcomes the people who joined in the last 30 days, and the newslette
 ### It reads the subscribers, checks an issue, and sends it to a practice mail server.
 
 ### - Use uv for everything.
+e.g
+uv run mailroom.py subscribers --since-days 30 --run-date 2026-11-20
+
 ### - Never use a real person's email address. Use @example.com, and @resend.dev for practice sends.
 ### - Commit and push after every step.
 
