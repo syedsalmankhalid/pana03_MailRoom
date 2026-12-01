@@ -56,6 +56,15 @@ Rules that follow from this:
 Never change an expected answer to make a check pass. If an expected answer
 looks wrong, say so and ask the learner.
 
+## Dates: pass the run date in
+
+- **Never read today's date inside the logic.** Functions that need "now"
+  take a `run_date: date` parameter instead.
+- **Only the command line reads today's date** (`date.today()`), and only when
+  `--run-date YYYY-MM-DD` was not given.
+- This keeps every date function pure, so a check gives the same answer on
+  any day and any computer.
+
 ## Concept boundary (very important)
 
 The learner has finished **lessons 13.1 to 13.9**. Only use concepts from those
@@ -99,6 +108,9 @@ Add a line here each time a new concept is taught:
 - `.split(",")` — 2026-12-01 — cut one line into a `list[str]` of fields at each comma; spaces stay inside a field.
 - `import sys` + `sys.argv` — 2026-12-01 — `list[str]` of the file name then each word typed after it; check `len(sys.argv) > 1` before `[1]`.
 - `from module import name` — 2026-12-01 — use a function from another file; importing runs that file's top-level code.
+- `d.day` and `d.weekday()` — 2026-12-01 — day of the month (1–31), and day of the week as an `int` with Monday = 0.
+- `d - timedelta(days=30)` — 2026-12-01 — stepping back gives another `date` (2026-12-01 → 2026-11-01), not a number.
+- `date.today()` — 2026-12-01 — today's date from the computer's clock; changes every day, so only the command line may call it.
 
 ## Learner progress
 
@@ -118,6 +130,9 @@ Update this section when the learner tells you they've finished more lessons.
 
 ```powershell
 uv run mailroom.py subscribers  # count subscribers: total + one line per group
+uv run mailroom.py subscribers --since-days 30 --run-date 2026-11-20  # + joined in last 30 days
+uv run mailroom.py next-send --run-date 2026-11-20  # first Monday of next month
+# --run-date is optional; without it the command line uses date.today()
 uv run checks.py              # run the plain-assert checks
 uv run pyright checks.py mailroom.py  # type-check the root files
 uv run pana-mailroom          # run the app entry point (main())

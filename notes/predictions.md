@@ -10,5 +10,9 @@ waitlist form
 'subscriber'
 hello!
 greet.py is running
-
-
+1
+1
+30
+2026-12-01
+True
+today would contain different date if I ran it tomorrow
