@@ -56,6 +56,22 @@ Rules that follow from this:
 Never change an expected answer to make a check pass. If an expected answer
 looks wrong, say so and ask the learner.
 
+TDG rules (13.11), on top of the steps above:
+
+- **Write only the learner's cases.** Don't add cases of your own. You may
+  *suggest* edge cases (month end, year end, leap day, an input that must
+  fail); the learner decides whether they go in, and decides every answer.
+- **Fail for the right reason.** A new check must fail because the code is
+  missing or stubbed, not because of a typo in the check. A check that passes
+  before the code exists tests nothing (unless it is a deliberate guard for
+  behavior that already works, and you say so).
+- **Commit the failing checks first** (when the learner asks for commits), so
+  history shows the checks came before the code.
+- **After writing the code, prove the checks didn't change:**
+  `git diff <commit of the checks> -- checks.py` must print nothing.
+- **Green is evidence, not proof.** Passing only shows the code works for the
+  chosen inputs. Point the learner at the lines that carry each rule.
+
 ## Dates: pass the run date in
 
 - **Never read today's date inside the logic.** Functions that need "now"
@@ -67,7 +83,7 @@ looks wrong, say so and ask the learner.
 
 ## Concept boundary (very important)
 
-The learner has finished **lessons 13.1 to 13.10**. Only use concepts from those
+The learner has finished **lessons 13.1 to 13.11**. Only use concepts from those
 lessons (plus the ones in "Concepts taught in this project") in code you write:
 
 | Lesson | Concepts allowed |
@@ -82,10 +98,13 @@ lessons (plus the ones in "Concepts taught in this project") in code you write:
 | 13.8 Text from a file | a file is read as one long `str`; `"\n"` ends a line; `text.split("\n")` cuts lines, `line.split(",")` cuts values (every piece is still `str`); reading a file in one line: `Path("data/x.csv").read_text(encoding="utf-8")` (recognize it); Windows adds an invisible `\r` before `\n`, so `"open\r" != "open"`; `.strip()` cleans blank space and `\r` from both ends; rule: clean each line as you read it, and test a Windows line on purpose |
 | 13.9 Dates | ISO dates (`2026-11-06`, year first, same length) compare correctly as text with `<`, `<=`; other formats (`3/10/2027`) compare wrong with no error; a date (calendar day) vs a moment (time of day, depends on time zone; UTC is the same everywhere); Python `date` is a calendar day and can't slip, `datetime` holds a time and can; `from datetime import date, timedelta`, `date.fromisoformat("2027-01-25")`, `start + timedelta(days=15)`; test the three page turns: month end, year end, leap day |
 | 13.10 When it breaks: reading an error | a Python **traceback** reads bottom-up: the message is the **last line** (`KeyError: 'terms'`, `IndexError: list index out of range`, `ValueError: invalid literal for int()...`); the failing line is just above it, with `^` marks under the part that failed; read up to the first line naming a file in the project (`File ".../x.py", line 21`), skipping `<frozen runpy>` lines; the failing line is not always the bug: ask "did this line make the bad value, or was it handed it?" and follow it back; a list of lists (`len(pages[page])`); rule: read the error before asking for a fix, and name the file, line and cause in one sentence; never hide an error with a default (e.g. filling in "Net 30") |
+| 13.11 Tests first: the TDG loop | **Test-Driven Generation**: the learner decides the cases and answers, the agent writes them as tests, they run and fail, then the agent writes the code; the test is the specification; fail for the right reason (missing code, not a typo); the learner owns every expected result and the agent never edits a test to pass; commit failing tests first, then `git diff <commit> -- tests/` must print nothing; green is evidence, not proof; pytest (recognize): `import pytest`, test functions named `def test_...() -> None:` holding plain `assert`, `with pytest.raises(ValueError, match="Unknown terms: Net 10"):` passes only if the call raises that error; pytest is the tool that runs Python tests (`ModuleNotFoundError` on the first run = code missing, the right reason) |
 
 **Not yet covered — do not use without teaching first:** `datetime` time-of-day
-math and time zones in code, `raise` / `throw` in our own code, pytest /
-TDG (13.11), classes, `try`/`except`, `import` of anything beyond what a lesson
+math and time zones in code, `raise` / `throw` in our own code (13.11 only
+*reads* `pytest.raises`), installing or switching the project to pytest
+(it's a learner decision; `checks.py` is still the test file), classes,
+`try`/`except`, `import` of anything beyond what a lesson
 used, f-strings, `elif`, tuples, sets, comprehensions other than the list
 filter form, generators, decorators, `async`, Pydantic, third-party libraries.
 
@@ -97,7 +116,7 @@ filter form, generators, decorators, `async`, Pydantic, third-party libraries.
 3. Only after the learner has done that cycle, use the concept in project code.
 4. Add it to the "Concepts taught in this project" list below.
 
-Prefer a solution that stays within lessons 13.1–13.10 when one exists, even if
+Prefer a solution that stays within lessons 13.1–13.11 when one exists, even if
 it's a bit longer.
 
 ## Concepts taught in this project (beyond the book lessons finished so far)
@@ -115,9 +134,8 @@ Add a line here each time a new concept is taught:
 
 ## Learner progress
 
-- Completed through: **13.10 When it breaks: reading an error** (updated 2026-12-01)
-- Next in book: 13.11 Tests first (TDG), 13.12 Judgment, 13.13 Today's
-  tools, Lab 13.
+- Completed through: **13.11 Tests first: the TDG loop** (updated 2026-12-02)
+- Next in book: 13.12 Judgment, 13.13 Today's tools, Lab 13.
 - When something breaks, show the learner the **whole traceback** first and
   let them name the file, line and cause before you explain or fix it.
 
@@ -128,8 +146,9 @@ Update this section when the learner tells you they've finished more lessons.
 - **Python 3.14** (pinned in `.python-version`), managed by **uv**.
 - **Pyright in strict mode** (configured in `pyproject.toml`). Every function
   has type hints on parameters and return.
-- No linter yet (Ruff comes in Lab 13). No pytest yet (comes with 13.11).
-  Tests are plain `assert` statements.
+- No linter yet (Ruff comes in Lab 13). pytest was introduced in 13.11 but is
+  not installed here; tests are still plain `assert` statements in
+  `checks.py` until the learner decides to move to pytest.
 
 ```powershell
 uv run mailroom.py subscribers  # count subscribers: total + one line per group
