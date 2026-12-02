@@ -46,14 +46,19 @@ Rules that follow from this:
 
 1. **The learner gives the expected answers** (the behavior), e.g. "24 in
    total, 8 in each group".
-2. **The agent writes them as checks**: `assert` lines in `checks.py` that
-   call the learner's functions.
-3. **The agent runs the checks and shows them failing** before any real code
-   exists (stub functions are fine, so they fail on the assert itself).
-4. **Only then does the agent write the code**, and reruns the checks until
+2. **The agent writes them as tests** (pytest): **one test per behavior** in
+   `tests/test_mailroom.py`, each a `def test_<behavior>() -> None:` named
+   for the behavior it checks (e.g. `test_counts_24_subscribers_in_total`),
+   holding one plain `assert` that calls the learner's function.
+3. **The agent runs the tests (`uv run pytest -v`) and shows them failing**
+   before any real code exists (stub functions are fine, so they fail on the
+   assert itself).
+4. **Only then does the agent write the code**, and reruns the tests until
    they pass.
 
-Never change an expected answer to make a check pass. If an expected answer
+The checks are now tests: there is no `checks.py` any more.
+
+Never change an expected answer to make a test pass. If an expected answer
 looks wrong, say so and ask the learner.
 
 TDG rules (13.11), on top of the steps above:
@@ -61,14 +66,14 @@ TDG rules (13.11), on top of the steps above:
 - **Write only the learner's cases.** Don't add cases of your own. You may
   *suggest* edge cases (month end, year end, leap day, an input that must
   fail); the learner decides whether they go in, and decides every answer.
-- **Fail for the right reason.** A new check must fail because the code is
-  missing or stubbed, not because of a typo in the check. A check that passes
+- **Fail for the right reason.** A new test must fail because the code is
+  missing or stubbed, not because of a typo in the test. A test that passes
   before the code exists tests nothing (unless it is a deliberate guard for
   behavior that already works, and you say so).
-- **Commit the failing checks first** (when the learner asks for commits), so
-  history shows the checks came before the code.
-- **After writing the code, prove the checks didn't change:**
-  `git diff <commit of the checks> -- checks.py` must print nothing.
+- **Commit the failing tests first** (when the learner asks for commits), so
+  history shows the tests came before the code.
+- **After writing the code, prove the tests didn't change:**
+  `git diff <commit of the tests> -- tests/` must print nothing.
 - **Green is evidence, not proof.** Passing only shows the code works for the
   chosen inputs. Point the learner at the lines that carry each rule.
 
@@ -78,7 +83,7 @@ TDG rules (13.11), on top of the steps above:
   take a `run_date: date` parameter instead.
 - **Only the command line reads today's date** (`date.today()`), and only when
   `--run-date YYYY-MM-DD` was not given.
-- This keeps every date function pure, so a check gives the same answer on
+- This keeps every date function pure, so a test gives the same answer on
   any day and any computer.
 
 ## Concept boundary (very important)
@@ -102,8 +107,8 @@ lessons (plus the ones in "Concepts taught in this project") in code you write:
 
 **Not yet covered — do not use without teaching first:** `datetime` time-of-day
 math and time zones in code, `raise` / `throw` in our own code (13.11 only
-*reads* `pytest.raises`), installing or switching the project to pytest
-(it's a learner decision; `checks.py` is still the test file), classes,
+*reads* `pytest.raises`), pytest features beyond plain `def test_...` +
+`assert` (fixtures, `parametrize`, `pytest.raises` in our own tests), classes,
 `try`/`except`, `import` of anything beyond what a lesson
 used, f-strings, `elif`, tuples, sets, comprehensions other than the list
 filter form, generators, decorators, `async`, Pydantic, third-party libraries.
@@ -146,20 +151,21 @@ Update this section when the learner tells you they've finished more lessons.
 - **Python 3.14** (pinned in `.python-version`), managed by **uv**.
 - **Pyright in strict mode** (configured in `pyproject.toml`). Every function
   has type hints on parameters and return.
-- No linter yet (Ruff comes in Lab 13). pytest was introduced in 13.11 but is
-  not installed here; tests are still plain `assert` statements in
-  `checks.py` until the learner decides to move to pytest.
+- **pytest** (dev dependency) runs the tests in `tests/`. `pyproject.toml`
+  sets `pythonpath = ["."]` so tests can `from mailroom import ...`, and
+  `testpaths = ["tests"]`. Run tests from the project root (data paths like
+  `data/SUBSCRIBERS.csv` are relative to it).
+- No linter yet (Ruff comes in Lab 13).
 
 ```powershell
 uv run mailroom.py subscribers  # count subscribers: total + one line per group
 uv run mailroom.py subscribers --since-days 30 --run-date 2026-11-20  # + joined in last 30 days
 uv run mailroom.py next-send --run-date 2026-11-20  # first Monday of next month
 # --run-date is optional; without it the command line uses date.today()
-uv run checks.py              # run the plain-assert checks
-uv run pyright checks.py mailroom.py  # type-check the root files
+uv run pytest -v              # run the tests, one line per behavior
 uv run pana-mailroom          # run the app entry point (main())
 uv run python path/to/file.py # run any single file
-uv run pyright                # strict type check — must show 0 errors
+uv run pyright                # strict type check (src, tests, mailroom.py) — must show 0 errors
 uv sync                       # install/refresh dependencies
 ```
 
@@ -173,12 +179,12 @@ pana03_MailRoom/
 ├── .python-version           # 3.14
 ├── uv.lock
 ├── mailroom.py               # the Mailroom command (uv run mailroom.py subscribers)
-├── checks.py                 # learner's expected answers as assert lines
 ├── data/SUBSCRIBERS.csv      # 24 subscribers, 3 groups (header + 24 lines)
 ├── notes/predictions.md      # learner's PRIMM predictions
 ├── src/pana_mailroom/
 │   └── __init__.py           # main() entry point
-└── tests/                    # plain-assert checks (one file per feature)
+└── tests/
+    └── test_mailroom.py      # learner's expected answers: one pytest test per behavior
 ```
 
 ## Code style
@@ -187,14 +193,14 @@ pana03_MailRoom/
 - Money is always `int` cents.
 - Records are `dict[str, str]` (or similar) with named keys, as in 13.7.
 - Clear names over clever code. No one-liners the learner hasn't seen.
-- Every new function gets at least one `assert` check.
+- Every new function gets at least one test, named for the behavior it checks.
 
 ## Definition of done for any change
 
 1. The learner predicted the behavior before it ran.
 2. `uv run python ...` (or `uv run pana-mailroom`) gives the expected output.
 3. `uv run pyright` shows **0 errors**.
-4. `assert` checks pass.
+4. `uv run pytest` shows every test passing.
 5. Committed with a clear message (only when the learner asks).
 
 ## Repository
