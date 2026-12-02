@@ -49,6 +49,89 @@ def next_send(run_date: date) -> date:
     return day
 
 
+MAX_SUBJECT_LENGTH = 50  # docs/email-rules.md, rule 1
+
+
+def check_subject(issue_text: str) -> list[str]:
+    lines = issue_text.splitlines()
+    # rule 1: the issue must start with a "Subject:" line
+    if len(lines) == 0 or not lines[0].startswith("Subject:"):
+        return ["missing"]
+    subject = lines[0].removeprefix("Subject:").strip()
+    if subject == "":
+        return ["empty"]
+    if len(subject) > MAX_SUBJECT_LENGTH:
+        return ["too long"]
+    return []
+
+
+MAX_PREVIEW_LENGTH = 90  # docs/email-rules.md, rule 2
+
+
+def check_preview(issue_text: str) -> list[str]:
+    lines = issue_text.splitlines()
+    # rule 2: the second line must be a "Preview:" line
+    if len(lines) < 2 or not lines[1].startswith("Preview:"):
+        return ["missing"]
+    preview = lines[1].removeprefix("Preview:").strip()
+    if preview == "":
+        return ["empty"]
+    if len(preview) > MAX_PREVIEW_LENGTH:
+        return ["too long"]
+    return []
+
+
+def check_greeting(issue_text: str) -> list[str]:
+    # rule 3: greet the reader with {{first_name}}
+    if "{{first_name}}" in issue_text:
+        return []
+    return ["missing"]
+
+
+def check_link(issue_text: str) -> list[str]:
+    # rule 4: exactly one link written as [Button text](https://...)
+    count = 0
+    for line in issue_text.splitlines():
+        if "](https://" in line:
+            count += 1
+    if count == 0:
+        return ["missing"]
+    if count > 1:
+        return ["more than one link"]
+    return []
+
+
+def check_footer(issue_text: str) -> list[str]:
+    # rule 5: the last two lines (ignoring blank lines) are the footer
+    lines = [line for line in issue_text.splitlines() if line.strip()]
+    if len(lines) < 2:
+        return ["missing footer"]
+    reason_line = lines[len(lines) - 2]
+    last_line = lines[len(lines) - 1]
+    problems: list[str] = []
+    if not reason_line.startswith("You're getting this because"):
+        problems.append("missing reason")
+    if not ("Unsubscribe: {{unsubscribe_url}}" in last_line):
+        problems.append("missing unsubscribe")
+    return problems
+
+
+def check_issue(issue_text: str) -> list[str]:
+    # every rule, in the order of docs/email-rules.md, each problem labelled
+    problems: list[str] = []
+    for problem in check_subject(issue_text):
+        problems.append("subject: " + problem)
+    for problem in check_preview(issue_text):
+        problems.append("preview: " + problem)
+    for problem in check_greeting(issue_text):
+        problems.append("greeting: " + problem)
+    for problem in check_link(issue_text):
+        problems.append("link: " + problem)
+    for problem in check_footer(issue_text):
+        problems.append("footer: " + problem)
+    return problems
+
+
 GROUPS = ["tea-curious", "gift-buyers", "daily-drinkers"]
 PATH = "data/SUBSCRIBERS.csv"
 
@@ -81,3 +164,15 @@ if len(sys.argv) > 1:
 
     if command == "next-send":
         print("next send", next_send(run_date))
+
+    if command == "check":
+        if len(sys.argv) > 2:
+            with open(sys.argv[2], encoding="utf-8") as file:
+                issue_text = file.read()
+            problems = check_issue(issue_text)
+            if len(problems) == 0:
+                print("no problems")
+            for problem in problems:
+                print(problem)
+        else:
+            print("usage: uv run mailroom.py check <issue file>")

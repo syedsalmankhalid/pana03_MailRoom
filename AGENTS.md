@@ -1,10 +1,10 @@
-# AGENTS.md — pana03_MailRoom
+# AGENTS.md — pana_MailRoom
 
 Read this whole file before doing anything in this repository.
 
 ## What this project is
 
-`pana03_MailRoom` is a **learning project**. The learner is working through
+`pana_MailRoom` is a **learning project**. The learner is working through
 *The AI Agent Factory*, Chapter 13: **Programming Fundamentals in the AI Era**
 (Python track):
 https://agentfactory.panaversity.org/building-ai-workers/programming-fundamentals/overview/
@@ -43,6 +43,11 @@ Rules that follow from this:
   ask for. Explain what you plan to do first.
 
 ## Behaviors first (how every feature starts)
+Practice the loop: your cases, failing tests, then code
+
+**The learner decides the test cases and their answers. Never change an
+expected answer to make a test pass.** If an answer looks wrong, stop and
+tell the learner why; don't edit it.
 
 1. **The learner gives the expected answers** (the behavior), e.g. "24 in
    total, 8 in each group".
@@ -136,6 +141,9 @@ Add a line here each time a new concept is taught:
 - `d.day` and `d.weekday()` — 2026-12-01 — day of the month (1–31), and day of the week as an `int` with Monday = 0.
 - `d - timedelta(days=30)` — 2026-12-01 — stepping back gives another `date` (2026-12-01 → 2026-11-01), not a number.
 - `date.today()` — 2026-12-01 — today's date from the computer's clock; changes every day, so only the command line may call it.
+- `s.startswith("Subject:")` and `s.removeprefix("Subject:")` — 2026-12-02 — `startswith` gives `True`/`False` and is exact (capitals count); `removeprefix` cuts exactly that text off the front and keeps everything after it, spaces included, so `.strip()` it before measuring.
+- `"text" in line` — 2026-12-02 — `True` if the text appears anywhere in the line (exact, capitals count); `not ("text" in line)` for the opposite.
+- `problems.append(item)` — 2026-12-02 — add one item to the end of a list, in place; the order you append in is the order you get back.
 
 ## Learner progress
 
@@ -161,6 +169,7 @@ Update this section when the learner tells you they've finished more lessons.
 uv run mailroom.py subscribers  # count subscribers: total + one line per group
 uv run mailroom.py subscribers --since-days 30 --run-date 2026-11-20  # + joined in last 30 days
 uv run mailroom.py next-send --run-date 2026-11-20  # first Monday of next month
+uv run mailroom.py check issues/issue-01.md  # check an issue against docs/email-rules.md
 # --run-date is optional; without it the command line uses date.today()
 uv run pytest -v              # run the tests, one line per behavior
 uv run pana-mailroom          # run the app entry point (main())
@@ -172,7 +181,7 @@ uv sync                       # install/refresh dependencies
 ## Layout
 
 ```
-pana03_MailRoom/
+pana_MailRoom/
 ├── AGENTS.md                 # this file
 ├── README.md
 ├── pyproject.toml            # project config + pyright strict
@@ -180,6 +189,8 @@ pana03_MailRoom/
 ├── uv.lock
 ├── mailroom.py               # the Mailroom command (uv run mailroom.py subscribers)
 ├── data/SUBSCRIBERS.csv      # 24 subscribers, 3 groups (header + 24 lines)
+├── docs/email-rules.md       # the 5 rules every issue must follow
+├── issues/issue-01.md        # the first newsletter issue
 ├── notes/predictions.md      # learner's PRIMM predictions
 ├── src/pana_mailroom/
 │   └── __init__.py           # main() entry point
@@ -205,5 +216,5 @@ pana03_MailRoom/
 
 ## Repository
 
-- GitHub: https://github.com/syedsalmankhalid/pana03_MailRoom
+- GitHub: https://github.com/syedsalmankhalid/pana_MailRoom
 - Default branch: `main`

@@ -16,3 +16,22 @@ greet.py is running
 2026-12-01
 True
 today would contain different date if I ran it tomorrow
+1. empty subj line: fail, 
+2. exact 50 char: pass,
+3. 51 chars: fail,
+4. no subject: fail
+5. less than 51 char: pass
+6. line with space: fail
+
+True
+False
+[  Big news  ]
+Big news
+
+True
+False
+['subject: too long', 'link: more than one link']
+2
+
+21 characters, 
+
